@@ -96,7 +96,7 @@ PIECES = [
     ("18/12", "carrusel", lambda: wrap_carousel([f"{IMG}/dic2_18_1.jpg", f"{IMG}/dic2_18_2.jpg", f"{IMG}/dic2_18_3.jpg"])),
     ("20/12", "carrusel", lambda: wrap_carousel([f"{IMG}/dic2_20_1.jpg", f"{IMG}/dic2_20_2.jpg", f"{IMG}/dic2_20_3.jpg", f"{IMG}/dic2_20_4.jpg"])),
     ("23/12", "post",     lambda: wrap_img(f"{IMG}/dic2_23.jpg", "23 de diciembre")),
-    ("24/12", "post",     lambda: wrap_img(f"{IMG}/dic2_24.jpg", "24 de diciembre")),
+    ("24/12", "pending",  lambda: wrap_pending(f"{IMG}/dic2_24.jpg", "Video pendiente de grabación", "24 de diciembre")),
     ("29/12", "post",     lambda: wrap_img(f"{IMG}/dic2_29.jpg", "29 de diciembre")),
     ("30/12", "pending",  lambda: wrap_pending(f"{IMG}/dic2_30_poster.jpg", "Video pendiente de grabación", "30 de diciembre")),
     ("31/12", "post",     lambda: wrap_img(f"{IMG}/dic2_31.jpg", "31 de diciembre")),
