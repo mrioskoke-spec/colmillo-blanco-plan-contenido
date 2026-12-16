@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colmillo Blanco — Segunda quincena de diciembre 2026</title>
+  <style>
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    :root {
+      --gold:         #C9A84C;
+      --gold-mid:     #E0BF6A;
+      --navy:         #1A2B4A;
+      --white:        #FFFFFF;
+      --cream:        #FAF8F3;
+      --off-white:    #F4F2ED;
+      --gray:         #8A8A8A;
+      --gray-line:    #E0DDD6;
+      --text:         #1C1C1C;
+      --text-soft:    #5C5C5C;
+
+      --c-post:       #2F9E44;
+      --c-reel:       #3B5BDB;
+      --c-carrusel:   #7048E8;
+
+      --gold-pale:    rgba(201,168,76,0.10);
+      --gold-border:  rgba(201,168,76,0.28);
+    }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: var(--off-white);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sp { margin-top: 14px; }
+
+    .header {
+      background: var(--navy);
+      padding: 28px 60px;
+    }
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .header-logo {
+      font-family: 'Georgia', serif;
+      font-size: 20px;
+      color: var(--white);
+    }
+    .header-period {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+    }
+    .header-bar {
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold) 0%, rgba(201,168,76,0.12) 100%);
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 40px 60px 100px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 0 0 28px;
+    }
+    .sec-head.first { margin-top: 0; }
+    .sec-num {
+      font-family: 'Georgia', serif;
+      font-size: 12px;
+      font-style: italic;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .sec-label {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .sec-rule {
+      flex: 1;
+      height: 1px;
+      background: var(--gray-line);
+    }
+
+    .calendario {
+      background: var(--white);
+      border-radius: 14px;
+      border: 1px solid var(--gray-line);
+      overflow: hidden;
+      margin-bottom: 64px;
+    }
+    .cal-head {
+      display: grid;
+      grid-template-columns: 72px 1fr 110px 148px 94px;
+      background: var(--navy);
+      padding: 11px 28px;
+      gap: 16px;
+    }
+    .cal-head span {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(201,168,76,0.55);
+    }
+    .cal-week {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 9px 28px;
+      background: rgba(26,43,74,0.03);
+      border-bottom: 1px solid var(--gray-line);
+    }
+    .cal-week .wk {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .cal-week::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(201,168,76,0.18);
+    }
+    .cal-row {
+      display: grid;
+      grid-template-columns: 72px 1fr 110px 148px 94px;
+      padding: 13px 28px;
+      gap: 16px;
+      border-bottom: 1px solid var(--gray-line);
+      align-items: center;
+      transition: background 0.1s;
+    }
+    .cal-row:last-child { border-bottom: none; }
+    .cal-row:hover { background: rgba(26,43,74,0.02); }
+    .cal-date .dn { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 700; color: var(--navy); line-height: 1; }
+    .cal-date .dd { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 10px; color: var(--gray); margin-top: 2px; }
+    .cal-tema { font-family: 'Georgia', serif; font-size: 13px; font-style: italic; color: var(--text); }
+    .cal-horario { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11px; color: var(--gray); text-align: right; }
+
+    .b-pilar { background: var(--off-white); color: var(--gray); border: 1px solid var(--gray-line); }
+
+    .piezas { display: flex; flex-direction: column; gap: 22px; margin-bottom: 64px; }
+
+    .pieza {
+      background: var(--white);
+      border-radius: 14px;
+      border: 1px solid var(--gray-line);
+      overflow: hidden;
+    }
+
+    .pieza-head {
+      display: grid;
+      grid-template-columns: 76px 4px 1fr;
+      align-items: stretch;
+      border-bottom: 1px solid var(--gray-line);
+    }
+    .ph-date {
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 10px;
+      gap: 2px;
+    }
+    .ph-date .num { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 28px; font-weight: 700; color: var(--white); line-height: 1; }
+    .ph-date .mes { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 8px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.32); }
+    .ph-accent { width: 4px; }
+    .ac-post     { background: var(--c-post); }
+    .ac-reel     { background: var(--c-reel); }
+    .ac-carrusel { background: var(--c-carrusel); }
+    .ph-info {
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex; align-items: center;
+      padding: 3px 9px; border-radius: 20px;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 9px; font-weight: 700; letter-spacing: 0.2px;
+      text-transform: uppercase; white-space: nowrap;
+    }
+    .b-post     { background: #EBFBEE; color: var(--c-post); }
+    .b-reel     { background: #EDF2FF; color: var(--c-reel); }
+    .b-carrusel { background: #F3F0FF; color: var(--c-carrusel); }
+
+    .pieza-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .pcol {
+      padding: 28px 32px;
+    }
+    .pcol:first-child { border-right: 1px solid var(--gray-line); }
+
+    .pcol-label {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .pcol-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gray-line);
+    }
+
+    .sub {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin: 14px 0 8px;
+    }
+    .sub:first-child { margin-top: 0; }
+
+    .copy-block {
+      background: var(--off-white);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 12.5px;
+      line-height: 1.85;
+      color: var(--text);
+      white-space: pre-line;
+    }
+    .cv { border-left: 3px solid var(--gold); }
+    .cc { border-left: 3px solid var(--navy); }
+    .cs { border-left: 3px solid var(--c-carrusel); font-size: 11.5px; color: var(--text-soft); }
+
+    .resumen-nums {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .rn-card {
+      background: var(--white);
+      border: 1px solid var(--gray-line);
+      border-radius: 12px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+    .rn-card.gold {
+      border-color: var(--gold-border);
+      background: var(--gold-pale);
+    }
+    .rn-card .rnum {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .rn-card.gold .rnum { color: #7A5800; }
+    .rn-card .rlabel {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 8px;
+    }
+    .resumen-detail {
+      background: var(--white);
+      border: 1px solid var(--gray-line);
+      border-radius: 12px;
+      padding: 36px;
+      margin-top: 12px;
+    }
+    .rd-label {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .pilares { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ptag {
+      background: var(--off-white);
+      border: 1px solid var(--gray-line);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .footer {
+      background: var(--navy);
+      border-top: 3px solid var(--gold);
+      padding: 30px 60px;
+      margin-top: 40px;
+    }
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-logo-text {
+      font-family: 'Georgia', serif;
+      font-size: 15px;
+      color: rgba(255,255,255,0.5);
+    }
+    .footer-meta {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 10px;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 0.5px;
+    }
+
+    .post-img-wrap { width: 100%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; display: block; }
+    .post-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .reel-video-wrap { width: 100%; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 6px; display: block; background: #000; position: relative; }
+    .reel-video-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .reel-note {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 12px;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600;
+      color: #fff; text-align: center; background: linear-gradient(0deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 100%);
+    }
+    .car-wrap { width: 100%; }
+    .car-track {
+      display: flex; flex-direction: row; overflow-x: auto; overflow-y: hidden;
+      scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; gap: 0; border-radius: 6px; cursor: grab;
+    }
+    .car-track::-webkit-scrollbar { display: none; }
+    .car-slide { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 4 / 5; overflow: hidden; }
+    .car-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; pointer-events: none; }
+    .car-indicators { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 10px 0 2px; }
+    .car-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gray-line); display: inline-block; }
+    .car-dot:first-child { background: var(--gold); width: 18px; border-radius: 3px; }
+
+    .qnav {
+      background: var(--cream); border-bottom: 1px solid var(--gray-line); padding: 10px 28px;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12px;
+    }
+    .qnav a { color: var(--navy); text-decoration: none; }
+    .qnav a:hover { text-decoration: underline; }
+    .qnav .sep { color: var(--gray); margin: 0 8px; }
+
+    @media (max-width: 760px) {
+      .header-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .cal-head { display: none; }
+      .cal-row {
+        display: flex; flex-direction: column; align-items: flex-start;
+        gap: 6px; padding: 14px 18px;
+      }
+      .cal-row > div { width: 100%; }
+      .cal-tema { font-size: 14px; }
+      .cal-horario { text-align: left; }
+      .pieza-head { grid-template-columns: 56px 4px 1fr; }
+      .pieza-body { grid-template-columns: 1fr !important; }
+      .resumen-nums { grid-template-columns: repeat(2, 1fr); }
+      .pilares { flex-wrap: wrap; }
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="qnav"><a href="index.html">← Todas las quincenas</a><span class="sep">·</span><a href="noviembre-q2.html">Noviembre Q2</a><span class="sep">·</span><a href="diciembre-q1.html">Diciembre Q1</a><span class="sep">·</span><strong>Diciembre Q2</strong></div>
+
+<header class="header">
+  <div class="header-inner">
+    <span class="header-logo">Colmillo Blanco</span>
+    <span class="header-period">Segunda quincena de diciembre 2026 · 16 – 31 dic</span>
+  </div>
+</header>
+<div class="header-bar"></div>
+
+<div class="container">
+
+  <div class="sec-head first">
+    <span class="sec-num">01</span>
+    <span class="sec-label">Calendario de publicación</span>
+    <div class="sec-rule"></div>
+  </div>
+
+  <div class="calendario">
+    <div class="cal-head">
+      <span>Fecha</span>
+      <span>Tema</span>
+      <span>Formato</span>
+      <span>Pilar</span>
+      <span style="text-align:right">Horario</span>
+    </div>
+
+    <!-- Semana 1 -->
+    <div class="cal-week"><span class="wk">Semana 1 · 16 al 23 de dic · 1 post + 2 carruseles + 1 reel</span></div>
+
+    <div class="cal-row">
+      <div class="cal-date"><div class="dn">16</div><div class="dd">mié dic</div></div>
+      <div class="cal-tema">Fiestas: antes de que cierren los locales, pasa a buscar tu Colmillo Blanco.</div>
+      <div><span class="badge b-reel">Reel</span></div>
+      <div><span class="badge b-pilar">Distribución</span></div>
+      <div class="cal-horario">13:00 – 21:00</div>
+    </div>
+
+    <div class="cal-row">
+      <div class="cal-date"><div class="dn">18</div><div class="dd">vie dic</div></div>
+      <div class="cal-tema">Golpe de calor: las señales que importan.</div>
+      <div><span class="badge b-carrusel">Carrusel</span></div>
+      <div><span class="badge b-pilar">Educación canina</span></div>
+      <div class="cal-horario">13:00 – 18:30</div>
+    </div>
+
+    <div class="cal-row">
+      <div class="cal-date"><div class="dn">20</div><div class="dd">dom dic</div></div>
+      <div class="cal-tema">¿Sabes qué perros son los más registrados en Chile?</div>
+      <div><span class="badge b-carrusel">Carrusel</span></div>
+      <div><span class="badge b-pilar">Comunidad / interacción</span></div>
+      <div class="cal-horario">13:00 – 18:30</div>
+    </div>
+
+    <div class="cal-row">
+      <div class="cal-date"><div class="dn">23</div><div class="dd">mié dic</div></div>
+      <div class="cal-tema">66,2% más empresas para mascotas en Chile.</div>
+      <div><span class="badge b-post">Post</span></div>
+      <div><span class="badge b-pilar">Distribución</span></div>
+      <div class="cal-horario">13:00 – 21:00</div>
+    </div>
+
+    <!-- Semana 2 -->
+    <div class="cal-week"><span class="wk">Semana 2 · 24 al 31 de dic · 2 posts + 2 reels</span></div>
+
+    <div class="cal-row">
+      <div class="cal-date"><div class="dn">24</div><div class="dd">jue dic</div></div>
+      <div class="cal-tema">Navidad en el campo, con Kike y toda la familia.</div>
+      <div><span class="badge b-reel">Reel</span></div>
+      <div><span class="badge b-pilar">Humanización de la marca</span></div>
+      <div class="cal-horario">18:00 – 21:00</div>
+    </div>
+
+    <div class="cal-row">
+      <div class="cal-date"><div class="dn">29</div><div class="dd">mar dic</div></div>
+      <div class="cal-tema">Para él, no es una fiesta.</div>
+      <div><span class="badge b-post">Post</span></div>
+      <div><span class="badge b-pilar">Educación canina</span></div>
+      <div class="cal-horario">13:00 – 21:00</div>
+    </div>
+
+    <div class="cal-row">
+      <div class="cal-date"><div class="dn">30</div><div class="dd">mié dic</div></div>
+      <div class="cal-tema">Perros reales, versión verano: con este calor, ellos no paran.</div>
+      <div><span class="badge b-reel">Reel</span></div>
+      <div><span class="badge b-pilar">Humanización de la marca</span></div>
+      <div class="cal-horario">18:00 – 21:00</div>
+    </div>
+
+    <div class="cal-row">
+      <div class="cal-date"><div class="dn">31</div><div class="dd">jue dic</div></div>
+      <div class="cal-tema">Feliz Año Nuevo: cada vez somos más, junto a Colmillo Blanco.</div>
+      <div><span class="badge b-post">Post</span></div>
+      <div><span class="badge b-pilar">Comunidad / interacción</span></div>
+      <div class="cal-horario">13:00 – 21:00</div>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <span class="sec-num">02</span>
+    <span class="sec-label">Copies por pieza</span>
+    <div class="sec-rule"></div>
+  </div>
+
+  <div class="piezas">
+
+    <!-- 16/12 -->
+    <div class="pieza">
+      <div class="pieza-head">
+        <div class="ph-date"><span class="num">16</span><span class="mes">Dic</span></div>
+        <div class="ph-accent ac-reel"></div>
+        <div class="ph-info"><span class="badge b-reel">Reel</span></div>
+      </div>
+      <div class="pieza-body">
+        <div class="pcol">
+          <div class="pcol-label">Reel</div>
+          <div class="reel-video-wrap"><video src="assets/video/fiestas_locales.mp4" poster="assets/img/dic2_16.jpg" controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;"></video></div>
+        </div>
+        <div class="pcol">
+          <div class="pcol-label">Caption</div>
+          <div class="copy-block cc">Fiestas: antes de que cierren los locales, pasa a buscar tu Colmillo Blanco.
+
+Durante Navidad y Año Nuevo, muchos locales cambian sus horarios o cierran por algunos días. Para que a tu perro no le falte su alimento durante las fiestas, te recomendamos comprar con anticipación.
+
+Más información en 👉 www.colmilloblanco.cl
+
+#ColmilloBlanco #DéjalosATodosContentos</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 18/12 -->
+    <div class="pieza">
+      <div class="pieza-head">
+        <div class="ph-date"><span class="num">18</span><span class="mes">Dic</span></div>
+        <div class="ph-accent ac-carrusel"></div>
+        <div class="ph-info"><span class="badge b-carrusel">Carrusel</span></div>
+      </div>
+      <div class="pieza-body">
+        <div class="pcol">
+          <div class="pcol-label">Carrusel</div>
+          <div class="car-wrap"><div class="car-track">
+    <div class="car-slide"><img src="assets/img/dic2_18_1.jpg" alt="Slide 1" loading="lazy"></div>
+    <div class="car-slide"><img src="assets/img/dic2_18_2.jpg" alt="Slide 2" loading="lazy"></div>
+    <div class="car-slide"><img src="assets/img/dic2_18_3.jpg" alt="Slide 3" loading="lazy"></div>
+  </div><div class="car-indicators"><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div></div>
+        </div>
+        <div class="pcol">
+          <div class="pcol-label">Caption</div>
+          <div class="copy-block cc">Golpe de calor: las señales que importan.
+
+Síntomas de alarma: jadeo excesivo y agitado, encías muy rojas o moradas, debilidad, vómitos o diarrea, y en casos graves, pérdida de conocimiento.
+
+Qué hacer: llévalo de inmediato a la sombra o a un lugar ventilado, ofrécele agua fresca (nunca helada ni en exceso de golpe) y moja su cuerpo con paños húmedos. Luego, llévalo al veterinario de inmediato: el golpe de calor puede ser mortal en minutos si no se actúa rápido.
+
+Cuéntanos en los comentarios: ¿tú ya sabías reconocer estas señales?
+
+#ColmilloBlanco #DéjalosATodosContentos</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 20/12 -->
+    <div class="pieza">
+      <div class="pieza-head">
+        <div class="ph-date"><span class="num">20</span><span class="mes">Dic</span></div>
+        <div class="ph-accent ac-carrusel"></div>
+        <div class="ph-info"><span class="badge b-carrusel">Carrusel</span></div>
+      </div>
+      <div class="pieza-body">
+        <div class="pcol">
+          <div class="pcol-label">Carrusel</div>
+          <div class="car-wrap"><div class="car-track">
+    <div class="car-slide"><img src="assets/img/dic2_20_1.jpg" alt="Slide 1" loading="lazy"></div>
+    <div class="car-slide"><img src="assets/img/dic2_20_2.jpg" alt="Slide 2" loading="lazy"></div>
+    <div class="car-slide"><img src="assets/img/dic2_20_3.jpg" alt="Slide 3" loading="lazy"></div>
+    <div class="car-slide"><img src="assets/img/dic2_20_4.jpg" alt="Slide 4" loading="lazy"></div>
+  </div><div class="car-indicators"><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span><span class="car-dot"></span></div></div>
+        </div>
+        <div class="pcol">
+          <div class="pcol-label">Caption</div>
+          <div class="copy-block cc">¿Sabes qué perros son los más registrados en Chile?
+
+Entre las razas registradas, el Poodle o caniche lidera con más de 21.000 inscripciones, seguido del Yorkshire Terrier y el Dachshund.
+
+Pero el verdadero número uno no es una raza: los quiltros superan los 205.000 registros, muy por delante de cualquier raza, según el Registro Nacional de Mascotas.
+
+Cuéntanos en los comentarios: ¿el tuyo es de raza o quiltro?
+
+#ColmilloBlanco #DéjalosATodosContentos
+
+Fuente editorial: Registro Nacional de Mascotas, vía T13; Consumer.es, sobre el número de razas reconocidas en el mundo.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 23/12 -->
+    <div class="pieza">
+      <div class="pieza-head">
+        <div class="ph-date"><span class="num">23</span><span class="mes">Dic</span></div>
+        <div class="ph-accent ac-post"></div>
+        <div class="ph-info"><span class="badge b-post">Post</span></div>
+      </div>
+      <div class="pieza-body">
+        <div class="pcol">
+          <div class="pcol-label">Visual</div>
+          <div class="post-img-wrap"><img src="assets/img/dic2_23.jpg" alt="23 de diciembre" loading="lazy"></div>
+        </div>
+        <div class="pcol">
+          <div class="pcol-label">Caption</div>
+          <div class="copy-block cc">66,2% más empresas para mascotas en Chile.
+
+Según la Cámara Nacional de Comercio, Servicios y Turismo (CNC), las tiendas especializadas en alimentos y accesorios para mascotas pasaron de 4.141 a 6.884 locales entre 2019 y 2024: un 66,2% más.
+
+Así que si buscas Colmillo Blanco, cada vez hay más lugares cerca tuyo donde encontrarlo.
+
+Más información en 👉 www.colmilloblanco.cl
+
+#ColmilloBlanco #DéjalosATodosContentos</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 24/12 -->
+    <div class="pieza">
+      <div class="pieza-head">
+        <div class="ph-date"><span class="num">24</span><span class="mes">Dic</span></div>
+        <div class="ph-accent ac-reel"></div>
+        <div class="ph-info"><span class="badge b-reel">Reel</span></div>
+      </div>
+      <div class="pieza-body">
+        <div class="pcol">
+          <div class="pcol-label">Visual</div>
+          <div class="post-img-wrap"><img src="assets/img/dic2_24.jpg" alt="24 de diciembre" loading="lazy"></div>
+        </div>
+        <div class="pcol">
+          <div class="pcol-label">Caption</div>
+          <div class="copy-block cc">No hay nada más lindo que la Navidad en el campo: la familia, los niños y ellos, que están todo el año con nosotros.
+
+Feliz Navidad, de parte de todos nosotros y de Kike. Déjalos a todos contentos.
+
+#ColmilloBlanco #DéjalosATodosContentos</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 29/12 -->
+    <div class="pieza">
+      <div class="pieza-head">
+        <div class="ph-date"><span class="num">29</span><span class="mes">Dic</span></div>
+        <div class="ph-accent ac-post"></div>
+        <div class="ph-info"><span class="badge b-post">Post</span></div>
+      </div>
+      <div class="pieza-body">
+        <div class="pcol">
+          <div class="pcol-label">Visual</div>
+          <div class="post-img-wrap"><img src="assets/img/dic2_29.jpg" alt="29 de diciembre" loading="lazy"></div>
+        </div>
+        <div class="pcol">
+          <div class="pcol-label">Caption</div>
+          <div class="copy-block cc">Para él, no es una fiesta.
+
+Según el PAW Report de PDSA (Reino Unido), 4 de cada 10 perros le tiene miedo a los fuegos artificiales: tiembla, ladra o intenta escapar.
+
+Qué ayuda: prepárale un espacio seguro y cerrado antes de que empiecen los fuegos, no lo dejes solo, y nunca lo regañes por estar nervioso. Si el miedo es muy intenso, consulta con tu veterinario.
+
+Cuéntanos en los comentarios: ¿tu perro también les teme?
+
+#ColmilloBlanco #DéjalosATodosContentos</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 30/12 -->
+    <div class="pieza">
+      <div class="pieza-head">
+        <div class="ph-date"><span class="num">30</span><span class="mes">Dic</span></div>
+        <div class="ph-accent ac-reel"></div>
+        <div class="ph-info"><span class="badge b-reel">Reel</span></div>
+      </div>
+      <div class="pieza-body">
+        <div class="pcol">
+          <div class="pcol-label">Reel — pendiente</div>
+          <div class="reel-video-wrap"><img src="assets/img/dic2_30_poster.jpg" alt="30 de diciembre" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="reel-note">🎬 Video pendiente de grabación</div></div>
+        </div>
+        <div class="pcol">
+          <div class="pcol-label">Caption</div>
+          <div class="copy-block cc">Con este calor uno anda buscando sombra. Ellos no: estos no paran. 🐾☀️
+
+Por eso les doy lo de siempre: el mismo alimento, en base a carne deshidratada de vacuno, para todas las edades.
+
+¿Quieres saber dónde comprarlo cerca tuyo? Escríbenos.
+
+#ColmilloBlanco #DéjalosATodosContentos</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 31/12 -->
+    <div class="pieza">
+      <div class="pieza-head">
+        <div class="ph-date"><span class="num">31</span><span class="mes">Dic</span></div>
+        <div class="ph-accent ac-post"></div>
+        <div class="ph-info"><span class="badge b-post">Post</span></div>
+      </div>
+      <div class="pieza-body">
+        <div class="pcol">
+          <div class="pcol-label">Visual</div>
+          <div class="post-img-wrap"><img src="assets/img/dic2_31.jpg" alt="31 de diciembre" loading="lazy"></div>
+        </div>
+        <div class="pcol">
+          <div class="pcol-label">Caption</div>
+          <div class="copy-block cc">Feliz Año Nuevo 🎉
+
+Este 2026 fuimos más: más perros, más familias, más Colmillo Blanco en la mesa de todos los hogares.
+
+Gracias por dejarlos a todos contentos con nosotros durante todo el año.
+
+Que el 2027 venga con muchas más aventuras juntos.
+
+#ColmilloBlanco #DéjalosATodosContentos</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sec-head">
+    <span class="sec-num">03</span>
+    <span class="sec-label">Resumen de quincena</span>
+    <div class="sec-rule"></div>
+  </div>
+
+  <div class="resumen-nums">
+    <div class="rn-card gold">
+      <div class="rnum">8</div>
+      <div class="rlabel">Piezas totales</div>
+    </div>
+    <div class="rn-card">
+      <div class="rnum">3</div>
+      <div class="rlabel">Posts</div>
+    </div>
+    <div class="rn-card">
+      <div class="rnum">3</div>
+      <div class="rlabel">Reels</div>
+    </div>
+    <div class="rn-card">
+      <div class="rnum">2</div>
+      <div class="rlabel">Carruseles</div>
+    </div>
+  </div>
+
+  <div class="resumen-detail">
+    <div class="rd-label">Pilares cubiertos</div>
+    <div class="pilares">
+      <span class="ptag">Humanización de la marca (2)</span>
+      <span class="ptag">Distribución (2)</span>
+      <span class="ptag">Educación canina (2)</span>
+      <span class="ptag">Comunidad / interacción (2)</span>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo-text">Agencia ERRE</div>
+    <div class="footer-meta">Segunda quincena · Diciembre 2026 · 16 – 31 dic</div>
+  </div>
+</footer>
+
+</body>
+</html>
