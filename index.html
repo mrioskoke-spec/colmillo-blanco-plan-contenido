@@ -4,66 +4,27 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Colmillo Blanco · Plan de contenido</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  :root {
-    --gold: #C9A84C; --gold-mid: #E0BF6A; --navy: #1A2B4A; --white: #FFFFFF;
-    --cream: #FAF8F3; --off-white: #F4F2ED; --gray: #8A8A8A; --gray-line: #E0DDD6;
-    --text: #1C1C1C; --text-soft: #5C5C5C;
-  }
-  body {
-    font-family: 'Georgia', 'Times New Roman', serif;
-    background: var(--off-white); color: var(--text); line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  .header { background: var(--navy); padding: 48px 28px 40px; text-align: center; border-bottom: 3px solid var(--gold); }
-  .header h1 { font-weight: normal; font-size: 30px; color: var(--white); margin-bottom: 8px; }
-  .header p { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(201,168,76,0.75); }
-  .container { max-width: 760px; margin: 0 auto; padding: 48px 24px 100px; }
+  :root { --primary: #1A2B4A; --accent: #C9A84C; --ink: #1C1C1C; --muted: #5C5C5C; --bg: #FCFCFD; --border: #E0DDD6; --white: #FFFFFF; }
+  body { font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .header { background: var(--primary); padding: 40px 16px 34px; text-align: center; border-bottom: 3px solid var(--accent); }
+  .header img { height: 72px; width: auto; margin-bottom: 14px; }
+  .header p { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+  .container { max-width: 760px; margin: 0 auto; padding: 48px 16px 100px; }
   .list { display: flex; flex-direction: column; gap: 16px; }
-  .qcard {
-    display: block; background: var(--white); border: 1px solid var(--gray-line);
-    border-radius: 12px; padding: 24px 28px; text-decoration: none; color: inherit;
-    transition: border-color 0.15s;
-  }
-  .qcard:hover { border-color: var(--gold); }
-  .qcard .label {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700;
-    letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px;
-  }
-  .qcard .title { font-size: 20px; color: var(--navy); }
-  .qcard .meta { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12px; color: var(--gray); margin-top: 6px; }
-  .footer { text-align: center; padding: 30px; font-family: 'Georgia', serif; font-style: italic; font-size: 13px; color: var(--gray); }
+  .qcard { display: block; background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px; text-decoration: none; color: inherit; transition: border-color 0.15s; box-shadow: 0 1px 3px rgba(26,43,74,0.04), 0 4px 16px rgba(26,43,74,0.04); }
+  .qcard:hover { border-color: var(--accent); }
+  .qcard .label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .qcard .title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; color: var(--primary); }
+  .qcard .meta { font-size: 13px; color: var(--muted); margin-top: 6px; }
 </style>
 </head>
 <body>
-
-<div class="header">
-  <h1>Colmillo Blanco</h1>
-  <p>Agencia ERRE — Plan de contenido</p>
-</div>
-
-<div class="container">
-  <div class="list">
-    <a class="qcard" href="diciembre-q2.html">
-      <div class="label">Más reciente</div>
-      <div class="title">Segunda quincena de diciembre 2026</div>
-      <div class="meta">16 – 31 dic · 8 piezas · pieza del 30/12 pendiente de grabación</div>
-    </a>
-    <a class="qcard" href="diciembre-q1.html">
-      <div class="label">Publicada</div>
-      <div class="title">Primera quincena de diciembre 2026</div>
-      <div class="meta">4 – 15 dic · 8 piezas · pieza del 9/12 pendiente de clips reales</div>
-    </a>
-    <a class="qcard" href="noviembre-q2.html">
-      <div class="label">Publicada</div>
-      <div class="title">Segunda quincena de noviembre 2026</div>
-      <div class="meta">17 – 29 nov · 8 piezas</div>
-    </a>
-  </div>
-</div>
-
-<div class="footer">"Déjalos a todos contentos"</div>
-
+<div class="header"><img src="assets/img/colmillo_logo.png" alt="Colmillo Blanco"><p>Agencia ERRE — Plan de contenido</p></div>
+<div class="container"><div class="list"><a class="qcard" href="enero-q1.html"><div class="label">Más reciente</div><div class="title">Primera quincena de enero 2027</div><div class="meta">3 – 15 ene · 8 piezas</div></a><a class="qcard" href="diciembre-q2.html"><div class="label">Publicada</div><div class="title">Segunda quincena de diciembre 2026</div><div class="meta">16 – 31 dic · 8 piezas</div></a><a class="qcard" href="diciembre-q1.html"><div class="label">Publicada</div><div class="title">Primera quincena de diciembre 2026</div><div class="meta">4 – 15 dic · 8 piezas</div></a><a class="qcard" href="noviembre-q2.html"><div class="label">Publicada</div><div class="title">Segunda quincena de noviembre 2026</div><div class="meta">17 – 29 nov · 8 piezas</div></a></div></div>
 </body>
 </html>
