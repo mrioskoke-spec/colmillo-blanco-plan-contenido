@@ -23,7 +23,7 @@ ESTRATEGIA = [
      "Abre con la sacudida después del agua y sigue con los dientes, dos datos para comentar. Kike presenta Colmillo Blanco y su 29% de proteína, y la semana cierra con lo que hay que saber antes de ir a la playa."),
     ("Objetivo · Semana 2 · Que sepan dónde encontrarnos",
      "Dónde comprar y qué lleva el alimento, intercalado con curiosidades.",
-     "Parte con dos razas que se parecen pero tienen historias distintas, sigue con Kike mostrando dónde comprar, vuelve al producto con lo que no lleva la receta y cierra con por qué el perro moja todo cuando toma agua."),
+     "Parte con Kike mostrando dónde comprar, sigue con dos razas que se parecen pero tienen historias distintas, vuelve al producto con lo que no lleva la receta y cierra con por qué el perro moja todo cuando toma agua."),
 ]
 
 P = []
@@ -80,12 +80,12 @@ Conócenos en 👉 www.colmilloblanco.cl
 
 {T} #AltaProteína""")
 
-add(8,"vie","carrusel","Tenencia responsable","Playa: en algunas comunas tu perro no puede entrar.",
+add(8,"vie","carrusel","Tenencia responsable","¿Playa con tu perro? No en todas.",
 [("Slide 1 · Portada","cv","¿Playa con tu perro? No en todas. Revisa la norma de la comuna."),
  ("Slide 2","cs","La regla cambia según la comuna.\n\nPor ejemplo, El Quisco: en espacios públicos exige collar o arnés y correa sostenida por la persona responsable.\n\nLas reglas pueden cambiar según la temporada."),
  ("Slide 3 · Cierre","cs","Antes de salir, revisa esto:\n1. Confirma si puede entrar.\n2. Donde se permita, contrólalo.\n3. Recoge lo que deje.\nGuarda este post para tus vacaciones."),
  ("Fuente","cs","Ordenanza de Tenencia Responsable de Mascotas de El Quisco, artículo 10.")],
-f"""Playa: en algunas comunas tu perro no puede entrar.
+f"""¿Playa con tu perro? No en todas.
 
 En Chile no hay una ley nacional sobre perros en la playa: cada comuna puede poner sus reglas.
 
@@ -95,7 +95,7 @@ Antes de partir, revisa la norma de la comuna a la que vas. Y guarda este post p
 
 {T} #TenenciaResponsable""")
 
-add(10,"dom","carrusel","Razas","Parecidos: se ven iguales, pero no son lo mismo.",
+add(11,"lun","carrusel","Razas","Parecidos: se ven iguales, pero no son lo mismo.",
 [("Slide 1 · Portada","cv","Parecidos: se ven iguales, pero no son lo mismo."),
  ("Slide 2","cs","Samoyedo.\nViene de Siberia: pastoreaba renos y tiraba trineos.\nEs el más grande de los dos."),
  ("Slide 3 · Cierre","cs","Eskimo Americano.\nNo es esquimal: viene de perros Spitz que llevaron inmigrantes alemanes a Estados Unidos.\n\nSe parezcan o no, para todos los perros, Colmillo Blanco."),
@@ -127,7 +127,7 @@ Más información en 👉 www.colmilloblanco.cl
 
 {T} #AltaProteína""")
 
-add(11,"lun","reel","Distribución","Dónde comprar: encuentra Colmillo Blanco cerca de ti.",
+add(10,"dom","reel","Distribución","Dónde comprar: encuentra Colmillo Blanco cerca de ti.",
 [("Portada","cv","¿Dónde se compra Colmillo Blanco?"),
  ("Cómo se arma","cs","Kike a cámara, video vertical, más una grabación de pantalla de la web."),
  ("0–3 seg · Gancho","cs","Kike: \"¿Dónde se compra Colmillo Blanco? Te cuento.\" Texto: \"¿Dónde comprar?\"."),
@@ -438,31 +438,30 @@ def asset_img(path, name):
     return rel
 
 
-USAR_ARTE = False  # activar solo con los diseños aprobados
-
 def finales(p):
-    if not USAR_ARTE:
-        return []
-    # 10_enero_02*.png son de la pieza retirada (35 años), por eso el día 10 usa otro nombre.
-    base = "10_enero_parecidos" if p["n"] == 10 else f'{p["n"]:02d}_enero'
+    """Diseños finales: finales/DD-01-2027.png (post o portada de reel), DD-01-2027_0X.png (carrusel), DD-01-2027*.mp4 (reel)."""
+    base = os.path.join(CONT, "finales", f'{p["n"]:02d}-01-2027')
     if p["fmt"] == "reel":
-        v = sorted(glob.glob(os.path.join(CONT, base + "*.mp4")))
-        if not v:
-            return []
-        rel = f"{VID}/ene1_{p['n']:02d}.mp4"
-        shutil.copy(v[-1], os.path.join(WEB, rel))
-        return [rel]
-    pats = [base + "_0*"] if p["fmt"] == "carrusel" else [base]
-    files = sorted(f for pat in pats for ext in ("png", "jpg") for f in glob.glob(os.path.join(CONT, f"{pat}.{ext}")))
+        v = sorted(glob.glob(base + "*.mp4"))
+        if v:
+            rel = f"{VID}/ene1_{p['n']:02d}.mp4"
+            shutil.copy(v[-1], os.path.join(WEB, rel))
+            return [rel]
+    files = sorted(glob.glob(base + ("_0*.png" if p["fmt"] == "carrusel" else ".png")))
     return [asset_img(f, os.path.splitext(os.path.basename(f))[0]) for f in files]
 
 
 def visual(p, media):
     ratio = "ratio-916" if p["fmt"] == "reel" else "ratio-45"
     g = {s: t for s, _, t in p["guion"]}
-    if media and p["fmt"] == "reel":
+    if media and media[0].endswith(".mp4"):
         return (f'<div class="visual-placeholder {ratio} media"><video src="{media[0]}" controls playsinline preload="metadata" '
                 'style="width:100%;height:100%;object-fit:cover;display:block;"></video></div>')
+    if media and p["fmt"] == "carrusel" and len(media) < 3:
+        falta = "Slide 2: " + g["Slide 2"] + "\n\nSlide 3: " + g["Slide 3 · Cierre"]
+        return (f'<div class="visual-placeholder {ratio} media"><img src="{media[0]}" alt="{e(p["tema"])}" loading="lazy"></div>'
+                f'<div class="pcol-label" style="margin-top:18px">Láminas 2 y 3 · diseño pendiente</div>'
+                f'<div class="copy-block">{e(falta)}</div>')
     if media and len(media) == 1:
         return f'<div class="visual-placeholder {ratio} media"><img src="{media[0]}" alt="{e(p["tema"])}" loading="lazy"></div>'
     if media:
@@ -486,14 +485,22 @@ def pieza(i, p):
     media = finales(p)
     semana = "Semana 1" if p["n"] <= 9 else "Semana 2"
     cuerpo, tags = p["cap"].rsplit("\n\n", 1)
-    pendiente = p["fmt"] == "reel" and not media
+    if p["fmt"] == "reel" and not any(m.endswith(".mp4") for m in media):
+        pendiente = "Video pendiente"
+    elif p["fmt"] == "carrusel" and len(media) < 3:
+        pendiente = "Láminas 2 y 3 pendientes"
+    else:
+        pendiente = ""
     head = (f'<div class="pieza-head"><span class="pieza-day">{semana} · {DIA[p["dow"]]} {p["n"]}-ene</span>'
             '<span class="chip chip-instagram">Instagram</span>'
             f'<span class="chip chip-format">{FORMATO[p["fmt"]]}</span>'
             f'<span class="chip chip-pilar">{p["pilar"]}</span>'
-            + ('<span class="chip chip-pendiente">Video pendiente</span>' if pendiente else "")
+            + (f'<span class="chip chip-pendiente">{pendiente}</span>' if pendiente else "")
             + f'<span class="pieza-title">Publicación {i} · "{e(p["tema"])}"</span></div>')
-    label = "Video" if p["fmt"] == "reel" else ("Qué mostrar" if not media else "Visual")
+    if p["fmt"] == "reel":
+        label = "Portada" if media and not media[0].endswith(".mp4") else "Video"
+    else:
+        label = "Visual" if media else "Qué mostrar"
     izq = f'<div class="pcol"><div class="pcol-label">{label}</div>{visual(p, media)}</div>'
     der = '<div class="pcol">'
     if p["fmt"] == "reel":
