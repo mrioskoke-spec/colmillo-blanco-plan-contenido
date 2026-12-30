@@ -70,15 +70,11 @@ add(6,"mié","reel","Humanización de la marca","Presentación: Colmillo Blanco,
  ("9–15 seg","cs","Kike: \"Sirve para perros de todas las edades y tamaños. Cambia la porción, no el alimento.\""),
  ("15–20 seg · Cierre","cs","Kike: \"Si todavía no lo conoces, esta es tu invitación.\" Logo y \"Déjalos a todos contentos\"."),
  ("Fuente","cs","colmilloblanco.cl.")],
-f"""Presentación: Colmillo Blanco, 29% de proteína.
+f"""Presentación: Colmillo Blanco, 29% de proteína.\n\nUn alimento en base a carne deshidratada de vacuno, para todos los perros de la casa, desde el cachorro al senior.
 
-¿Qué tal? Te presentamos nuestro alimento, en base a carne deshidratada de vacuno y formulado para perros de todas las edades y tamaños.
+Y no tienes que salir a buscarlo: encuéntralo en Pet Delivery y te lo llevan directo a tu casa.
 
-¿Ya lo conocías? Cuéntanos en los comentarios.
-
-Conócenos en 👉 www.colmilloblanco.cl
-
-{T} #AltaProteína""")
+¿Ya lo conocías? Cuéntanos en los comentarios.\n\n{T} #AltaProteína""")
 
 add(8,"vie","carrusel","Tenencia responsable","¿Playa con tu perro? No en todas.",
 [("Slide 1 · Portada","cv","¿Playa con tu perro? No en todas. Revisa la norma de la comuna."),
@@ -135,15 +131,11 @@ add(10,"dom","reel","Distribución","Dónde comprar: encuentra Colmillo Blanco c
  ("9–17 seg","cs","En pantalla, la web. Kike: \"Entra a colmilloblanco.cl, anda a Dónde comprar y elige tu región o busca tu comuna.\""),
  ("17–23 seg · Cierre","cs","Kike: \"¿Quieres cotizar? Escríbenos por WhatsApp.\" Texto: \"+56 9 6441 6323\" y logo de Colmillo Blanco."),
  ("Fuente","cs","colmilloblanco.cl.")],
-f"""Dónde comprar: encuentra Colmillo Blanco cerca de ti.
+f"""Dónde comprar: encuentra Colmillo Blanco cerca de ti.\n\nLo encuentras en petshops, veterinarias y distribuidores de distintas ciudades.
 
-Estamos en tiendas especializadas de 14 regiones de Chile. En nuestra web eliges tu región o buscas tu comuna y ves los locales.
+¿No sabes cuál te queda cerca? Revisa tu punto de venta más cercano en 👉 www.colmilloblanco.cl
 
-¿Quieres cotizar? Escríbenos por WhatsApp al +56 9 6441 6323.
-
-Busca tu local en 👉 www.colmilloblanco.cl
-
-{T}""")
+Déjalos a todos contentos con un solo alimento.\n\n{T}""")
 
 add(15,"vie","carrusel","Educación canina","Agua: por qué tu perro deja todo mojado cuando toma.",
 [("Slide 1 · Portada","cv","Agua: por qué tu perro deja todo mojado cuando toma."),
@@ -446,7 +438,8 @@ def finales(p):
         if v:
             rel = f"{VID}/ene1_{p['n']:02d}.mp4"
             shutil.copy(v[-1], os.path.join(WEB, rel))
-            return [rel]
+            poster = base + ".png"
+            return [rel] + ([asset_img(poster, os.path.basename(base))] if os.path.exists(poster) else [])
     files = sorted(glob.glob(base + ("_0*.png" if p["fmt"] == "carrusel" else ".png")))
     return [asset_img(f, os.path.splitext(os.path.basename(f))[0]) for f in files]
 
@@ -455,7 +448,7 @@ def visual(p, media):
     ratio = "ratio-916" if p["fmt"] == "reel" else "ratio-45"
     g = {s: t for s, _, t in p["guion"]}
     if media and media[0].endswith(".mp4"):
-        return (f'<div class="visual-placeholder {ratio} media"><video src="{media[0]}" controls playsinline preload="metadata" '
+        return (f'<div class="visual-placeholder {ratio} media"><video src="{media[0]}" poster="{"".join(media[1:2])}" controls playsinline preload="metadata" '
                 'style="width:100%;height:100%;object-fit:cover;display:block;"></video></div>')
     if media and p["fmt"] == "carrusel" and len(media) < 3:
         falta = "Slide 2: " + g["Slide 2"] + "\n\nSlide 3: " + g["Slide 3 · Cierre"]
@@ -503,7 +496,7 @@ def pieza(i, p):
         label = "Visual" if media else "Qué mostrar"
     izq = f'<div class="pcol"><div class="pcol-label">{label}</div>{visual(p, media)}</div>'
     der = '<div class="pcol">'
-    if p["fmt"] == "reel":
+    if p["fmt"] == "reel" and pendiente:
         pasos = [(s, t) for s, _, t in p["guion"] if s not in ("Portada", "Cómo se arma", "Fuente")]
         der += ('<div class="pcol-label">Guion (~30s)</div><div class="copy-guion">'
                 + "".join(f'<p><b>{e(s)}.</b> {e(t)}</p>' for s, t in pasos)
