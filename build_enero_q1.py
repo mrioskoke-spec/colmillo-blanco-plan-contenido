@@ -81,15 +81,15 @@ Conócenos en 👉 www.colmilloblanco.cl
 {T} #AltaProteína""")
 
 add(8,"vie","carrusel","Tenencia responsable","Playa: en algunas comunas tu perro no puede entrar.",
-[("Slide 1 · Portada","cv","Playa: en algunas comunas tu perro no puede entrar."),
- ("Slide 2","cs","En Chile no hay una ley nacional: decide cada comuna.\n\nEn Zapallar, por ejemplo, playas como Cachagua y La Laguna no permiten perros, con multas que superan los $200.000, incluso si van con correa."),
- ("Slide 3 · Cierre","cs","Antes de viajar:\n1. Revisa la ordenanza de la comuna.\n2. Donde sí puede entrar, mantenlo bajo control.\n3. Recoge lo que deje."),
- ("Fuente","cs","CNN Chile, 16 de febrero de 2026.")],
+[("Slide 1 · Portada","cv","¿Playa con tu perro? No en todas. Revisa la norma de la comuna."),
+ ("Slide 2","cs","La regla cambia según la comuna.\n\nPor ejemplo, El Quisco: en espacios públicos exige collar o arnés y correa sostenida por la persona responsable.\n\nLas reglas pueden cambiar según la temporada."),
+ ("Slide 3 · Cierre","cs","Antes de salir, revisa esto:\n1. Confirma si puede entrar.\n2. Donde se permita, contrólalo.\n3. Recoge lo que deje.\nGuarda este post para tus vacaciones."),
+ ("Fuente","cs","Ordenanza de Tenencia Responsable de Mascotas de El Quisco, artículo 10.")],
 f"""Playa: en algunas comunas tu perro no puede entrar.
 
-En Chile no existe una ley nacional que prohíba llevar perros a la playa, pero cada municipio puede restringirlo, sobre todo en verano.
+En Chile no hay una ley nacional sobre perros en la playa: cada comuna puede poner sus reglas.
 
-En Zapallar hay playas donde no se permiten y las multas superan los $200.000. Los perros de asistencia son la excepción.
+En El Quisco, por ejemplo, en espacios públicos el perro tiene que ir con collar o arnés y correa.
 
 Antes de partir, revisa la norma de la comuna a la que vas. Y guarda este post para las vacaciones.
 
