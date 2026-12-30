@@ -18,12 +18,12 @@ IMG, VID = "assets/img", "assets/video"
 T = "#ColmilloBlanco #DéjalosATodosContentos"
 
 ESTRATEGIA = [
-    ("Objetivo · Semana 1 · Verano con datos que dan ganas de comentar",
-     "Enero es de agua, patio y playa: contenido de temporada con datos curiosos y fáciles de compartir.",
-     "Abre con la sacudida después del agua y sigue con los dientes, dos datos para comentar. El Schnauzer mantiene la sección Perro de la semana y la semana cierra con lo que hay que saber antes de ir a la playa."),
-    ("Objetivo · Semana 2 · Poner a Colmillo Blanco en la conversación",
-     "Quién está detrás de la marca y qué lleva el alimento, intercalado con curiosidades.",
-     "Parte con la experiencia detrás de la marca, sigue con dos razas que se parecen pero tienen historias distintas, vuelve al producto con lo que no lleva la receta y cierra con por qué el perro moja todo cuando toma agua."),
+    ("Objetivo · Semana 1 · Verano y presentación de la marca",
+     "Enero es de agua, patio y playa: datos curiosos de temporada, con Kike presentando Colmillo Blanco.",
+     "Abre con la sacudida después del agua y sigue con los dientes, dos datos para comentar. Kike presenta Colmillo Blanco y su 29% de proteína, y la semana cierra con lo que hay que saber antes de ir a la playa."),
+    ("Objetivo · Semana 2 · Que sepan dónde encontrarnos",
+     "Dónde comprar y qué lleva el alimento, intercalado con curiosidades.",
+     "Parte con dos razas que se parecen pero tienen historias distintas, sigue con Kike mostrando dónde comprar, vuelve al producto con lo que no lleva la receta y cierra con por qué el perro moja todo cuando toma agua."),
 ]
 
 P = []
@@ -62,25 +62,23 @@ De cachorro parte con 28 dientes de leche y los va cambiando entre los 3 y los 7
 
 {T}""")
 
-add(6,"mié","reel","Razas","Perro de la semana: el Schnauzer, su barba tenía un trabajo.",
-[("Portada","cv","Perro de la semana: el Schnauzer"),
- ("Cómo se arma","cs","Videos y fotos de banco con texto animado. No requiere grabación."),
- ("0–3 seg · Gancho","cs","Primer plano de la barba. Texto: \"Esa barba no es de adorno.\""),
- ("3–9 seg","cs","Texto: \"El Schnauzer nació en Alemania como perro de granja.\""),
- ("9–15 seg","cs","Texto: \"Uno de sus trabajos era cazar ratones.\""),
- ("15–21 seg","cs","Texto: \"La barba y las cejas le protegían la cara de las mordidas.\""),
- ("21–26 seg","cs","Tres tamaños en pantalla. Texto: \"Primero fue el estándar. Después llegaron el miniatura y el gigante.\""),
- ("26–30 seg · Cierre","cs","Texto: \"Etiqueta a quien tiene uno.\" y logo de Colmillo Blanco."),
- ("Fuente","cs","American Kennel Club.")],
-f"""Perro de la semana: el Schnauzer, su barba tenía un trabajo.
+add(6,"mié","reel","Humanización de la marca","Presentación: Colmillo Blanco, 29% de proteína.",
+[("Portada","cv","Te presentamos Colmillo Blanco"),
+ ("Cómo se arma","cs","Kike a cámara, video vertical, con el saco de Colmillo Blanco al lado y texto en pantalla."),
+ ("0–3 seg · Gancho","cs","Kike: \"¿Qué tal? Te presentamos Colmillo Blanco, 29% de proteína.\" Texto: \"29% de proteína\"."),
+ ("3–9 seg","cs","Kike: \"Es un alimento en base a carne deshidratada de vacuno, con pescado y pollo.\""),
+ ("9–15 seg","cs","Kike: \"Sirve para perros de todas las edades y tamaños. Cambia la porción, no el alimento.\""),
+ ("15–20 seg · Cierre","cs","Kike: \"Si todavía no lo conoces, esta es tu invitación.\" Logo y \"Déjalos a todos contentos\"."),
+ ("Fuente","cs","colmilloblanco.cl.")],
+f"""Presentación: Colmillo Blanco, 29% de proteína.
 
-Nació en Alemania como perro de granja y una de sus tareas era mantener a raya a los ratones. La barba gruesa y las cejas le protegían la cara de las mordidas.
+¿Qué tal? Te presentamos nuestro alimento, en base a carne deshidratada de vacuno y formulado para perros de todas las edades y tamaños.
 
-El tamaño original es el estándar. Después llegaron el miniatura y el gigante.
+¿Ya lo conocías? Cuéntanos en los comentarios.
 
-Etiqueta a quien tiene uno en casa.
+Conócenos en 👉 www.colmilloblanco.cl
 
-{T}""")
+{T} #AltaProteína""")
 
 add(8,"vie","carrusel","Tenencia responsable","Playa: en algunas comunas tu perro no puede entrar.",
 [("Slide 1 · Portada","cv","Playa: en algunas comunas tu perro no puede entrar."),
@@ -97,19 +95,18 @@ Antes de partir, revisa la norma de la comuna a la que vas. Y guarda este post p
 
 {T} #TenenciaResponsable""")
 
-add(10,"dom","post","Humanización de la marca","Experiencia: más de 35 años detrás de Colmillo Blanco.",
-[("Titular","cv","Experiencia: más de 35 años detrás de Colmillo Blanco."),
- ("Foto","cs","El saco de Colmillo Blanco sobre una mesa de madera, con luz natural (foto del producto ya disponible). Textos cortos con una línea hacia el saco."),
- ("Textos con línea","cs","Más de 35 años de experiencia en nutrición animal.\n\nEmpresa familiar chilena.\n\nNacida en Coquimbo en 2020.\n\nHoy en 14 regiones del país.")],
-f"""Experiencia: más de 35 años detrás de Colmillo Blanco.
+add(10,"dom","carrusel","Razas","Parecidos: se ven iguales, pero no son lo mismo.",
+[("Slide 1 · Portada","cv","Parecidos: se ven iguales, pero no son lo mismo."),
+ ("Slide 2","cs","Samoyedo.\nViene de Siberia: pastoreaba renos y tiraba trineos.\nEs el más grande de los dos."),
+ ("Slide 3 · Cierre","cs","Eskimo Americano.\nNo es esquimal: viene de perros Spitz que llevaron inmigrantes alemanes a Estados Unidos.\n\nSe parezcan o no, para todos los perros, Colmillo Blanco."),
+ ("Fuente","cs","American Kennel Club.")],
+f"""Parecidos: se ven iguales, pero no son lo mismo.
 
-La marca nació en Coquimbo en 2020, pero la historia empezó mucho antes: detrás hay más de 35 años de experiencia en nutrición animal.
+Los dos son blancos y peludos, pero tienen historias distintas. El Samoyedo viene de Siberia, donde pastoreaba renos y tiraba trineos.
 
-Somos una empresa familiar chilena y creemos que un buen alimento no debería ser un lujo.
+El Eskimo Americano, pese al nombre, desciende de perros Spitz que llevaron inmigrantes alemanes a Estados Unidos. Además, es más chico.
 
-¿Desde qué región nos lees? Cuéntanos en los comentarios.
-
-Conócenos en 👉 www.colmilloblanco.cl
+¿Alguna vez confundieron la raza del tuyo? Cuéntanos en los comentarios.
 
 {T}""")
 
@@ -130,23 +127,21 @@ Más información en 👉 www.colmilloblanco.cl
 
 {T} #AltaProteína""")
 
-add(11,"lun","reel","Razas","Parecidos: se ven iguales, pero no son lo mismo.",
-[("Portada","cv","¿Son la misma raza?"),
- ("Cómo se arma","cs","Fotos o videos de banco en pantalla dividida, con texto animado. No requiere grabación."),
- ("0–4 seg · Gancho","cs","Samoyedo a un lado y Eskimo Americano al otro. Texto: \"¿Son la misma raza?\""),
- ("4–7 seg","cs","Texto grande: \"No.\""),
- ("7–13 seg · Samoyedo","cs","Texto: \"Viene de Siberia. Pastoreaba renos y tiraba trineos.\""),
- ("13–19 seg · Eskimo Americano","cs","Texto: \"No es esquimal: viene de perros Spitz que llevaron inmigrantes alemanes a Estados Unidos.\""),
- ("19–24 seg · Cómo distinguirlos","cs","Los dos juntos a escala. Texto: \"El Samoyedo es más grande.\""),
- ("24–28 seg · Cierre","cs","Texto: \"Se parezcan o no, para todos los perros, Colmillo Blanco.\""),
- ("Fuente","cs","American Kennel Club.")],
-f"""Parecidos: se ven iguales, pero no son lo mismo.
+add(11,"lun","reel","Distribución","Dónde comprar: encuentra Colmillo Blanco cerca de ti.",
+[("Portada","cv","¿Dónde se compra Colmillo Blanco?"),
+ ("Cómo se arma","cs","Kike a cámara, video vertical, más una grabación de pantalla de la web."),
+ ("0–3 seg · Gancho","cs","Kike: \"¿Dónde se compra Colmillo Blanco? Te cuento.\" Texto: \"¿Dónde comprar?\"."),
+ ("3–9 seg","cs","Kike: \"Estamos en tiendas especializadas de 14 regiones del país.\""),
+ ("9–17 seg","cs","En pantalla, la web. Kike: \"Entra a colmilloblanco.cl, anda a Dónde comprar y elige tu región o busca tu comuna.\""),
+ ("17–23 seg · Cierre","cs","Kike: \"¿Quieres cotizar? Escríbenos por WhatsApp.\" Texto: \"+56 9 6441 6323\" y logo de Colmillo Blanco."),
+ ("Fuente","cs","colmilloblanco.cl.")],
+f"""Dónde comprar: encuentra Colmillo Blanco cerca de ti.
 
-Los dos son blancos y peludos, pero tienen historias distintas. El Samoyedo viene de Siberia, donde pastoreaba renos y tiraba trineos.
+Estamos en tiendas especializadas de 14 regiones de Chile. En nuestra web eliges tu región o buscas tu comuna y ves los locales.
 
-El Eskimo Americano, pese al nombre, desciende de perros Spitz que llevaron inmigrantes alemanes a Estados Unidos. Además, es más chico.
+¿Quieres cotizar? Escríbenos por WhatsApp al +56 9 6441 6323.
 
-¿Alguna vez confundieron la raza del tuyo? Cuéntanos en los comentarios.
+Busca tu local en 👉 www.colmilloblanco.cl
 
 {T}""")
 
@@ -443,8 +438,13 @@ def asset_img(path, name):
     return rel
 
 
+USAR_ARTE = False  # activar solo con los diseños aprobados
+
 def finales(p):
-    base = f'{p["n"]:02d}_enero'
+    if not USAR_ARTE:
+        return []
+    # 10_enero_02*.png son de la pieza retirada (35 años), por eso el día 10 usa otro nombre.
+    base = "10_enero_parecidos" if p["n"] == 10 else f'{p["n"]:02d}_enero'
     if p["fmt"] == "reel":
         v = sorted(glob.glob(os.path.join(CONT, base + "*.mp4")))
         if not v:
